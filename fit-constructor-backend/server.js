@@ -619,10 +619,24 @@ app.use((err, _req, res, _next) => {
   return res.status(500).json({ error: 'INTERNAL_SERVER_ERROR' });
 });
 
+// Гарантируем наличие польских колонок в любой подключённой БД (Neon / Supabase)
+async function ensureSchema() {
+  try {
+    await pool.query(`
+      ALTER TABLE exercises ADD COLUMN IF NOT EXISTS title_pl VARCHAR(255);
+      ALTER TABLE exercises ADD COLUMN IF NOT EXISTS description_pl TEXT;
+    `);
+  } catch (err) {
+    console.error('Schema check failed:', err.message);
+  }
+}
+
 const PORT = process.env.PORT || 5000;
 if (require.main === module) {
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Server running on port ${PORT}`);
+  ensureSchema().finally(() => {
+    app.listen(PORT, '0.0.0.0', () => {
+      console.log(`Server running on port ${PORT}`);
+    });
   });
 }
 

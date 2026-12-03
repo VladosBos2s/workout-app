@@ -10,28 +10,38 @@ interface AdminPageProps {
 }
 
 export const AdminPage = ({ adminEmail }: AdminPageProps) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [activeTab, setActiveTab] = useState<'exercises' | 'plans'>('exercises');
-  const [allExercises, setAllExercises] = useState<Exercise[]>([]); // State for exercises
+  const [allExercises, setAllExercises] = useState<Exercise[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [refreshTick, setRefreshTick] = useState<number>(0);
 
-  // Fetch exercises from backend when opening admin panel
+  // Fetch exercises from backend in the active UI language
   useEffect(() => {
+    let isMounted = true;
     const fetchExercises = async () => {
+      setIsLoading(true);
       try {
-        const response = await fetch(`${API_URL}/api/exercises`);
+        const response = await fetch(`${API_URL}/api/exercises`, {
+          headers: {
+            'Accept-Language': i18n.language,
+          },
+        });
         if (!response.ok) throw new Error(t('admin.fetchError'));
         const data = await response.json();
-        setAllExercises(data);
+        if (isMounted) setAllExercises(data);
       } catch (err) {
         console.error(err);
       } finally {
-        setIsLoading(false);
+        if (isMounted) setIsLoading(false);
       }
     };
 
     fetchExercises();
-  }, [t]);
+    return () => {
+      isMounted = false;
+    };
+  }, [i18n.language, refreshTick, t]);
 
   return (
     <div className={styles.adminContainer}>
@@ -54,7 +64,10 @@ export const AdminPage = ({ adminEmail }: AdminPageProps) => {
 
       <div className={styles.adminContent}>
         {activeTab === 'exercises' && (
-          <AdminExerciseForm userEmail={adminEmail} onExerciseAdded={() => {}} />
+          <AdminExerciseForm
+            userEmail={adminEmail}
+            onExerciseAdded={() => setRefreshTick((prev) => prev + 1)}
+          />
         )}
 
         {activeTab === 'plans' && (

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { ExperienceLevel, SplitType } from '../../../shared/types';
 import type { Exercise } from '../types';
 import styles from './ExerciseCard.module.scss';
+import { isSafeHttpUrl } from '../../../api';
 
 interface ExerciseCardProps {
     exercise: Exercise;
@@ -65,8 +66,11 @@ export const ExerciseCard = ({ exercise, userLevel, userSplit }: ExerciseCardPro
                 </>
             )}
             
-            {exercise.videoUrl && (
-                <button className={styles.videoButton} onClick={() => window.open(exercise.videoUrl, '_blank')}>
+            {isSafeHttpUrl(exercise.videoUrl) && (
+                <button
+                    className={styles.videoButton}
+                    onClick={() => window.open(exercise.videoUrl, '_blank', 'noopener,noreferrer')}
+                >
                     {t('exerciseCard.watchVideoBtn')}
                 </button>
             )}

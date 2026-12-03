@@ -2,14 +2,14 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './AdminExerciseForm.module.scss';
 import { MUSCLE_GROUPS } from '../../../../shared/constants';
-import { API_URL } from '../../../../api';
+import { apiFetch, isSafeHttpUrl } from '../../../../api';
 
 interface AdminFormProps {
   userEmail: string;
   onExerciseAdded: () => void;
 }
 
-export const AdminExerciseForm = ({ userEmail, onExerciseAdded }: AdminFormProps) => {
+export const AdminExerciseForm = ({ onExerciseAdded }: AdminFormProps) => {
   const { t, i18n } = useTranslation();
   const [titleRu, setTitleRu] = useState('');
   const [titleEn, setTitleEn] = useState('');
@@ -31,24 +31,27 @@ export const AdminExerciseForm = ({ userEmail, onExerciseAdded }: AdminFormProps
       return;
     }
 
+    if (video.trim() && !isSafeHttpUrl(video.trim())) {
+      alert(t('errors.INVALID_VIDEO_URL'));
+      return;
+    }
+
     try {
-      const response = await fetch(`${API_URL}/api/exercises`, {
+      const response = await apiFetch('/api/exercises', {
         method: 'POST',
-        headers: { 
-          'Content-Type': 'application/json',
+        headers: {
           'Accept-Language': i18n.language
         },
         body: JSON.stringify({
-          email: userEmail,
-          title_ru: titleRu,
-          title_en: titleEn,
+          title_ru: titleRu.trim(),
+          title_en: titleEn.trim(),
           muscleGroup,
-          description_ru: descriptionRu,
-          description_en: descriptionEn,
+          description_ru: descriptionRu.trim(),
+          description_en: descriptionEn.trim(),
           default_weight: Number(defaultWeight) || 0,
           default_sets: Number(defaultSets) || 3,
-          default_reps: defaultReps || '8-12',
-          video
+          default_reps: defaultReps.trim() || '8-12',
+          video: video.trim()
         })
       });
 

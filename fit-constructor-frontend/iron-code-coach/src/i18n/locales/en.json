@@ -1,4 +1,7 @@
 {
+  "common": {
+    "close": "Close"
+  },
   "nav": {
     "home": "Home",
     "calculator": "Calculator",
@@ -10,16 +13,42 @@
     "logout": "Logout"
   },
   "home": {
-    "titleMain": "Create your ideal",
-    "titleHighlight": "workout plan",
-    "subtitle": "The smart builder calculates calories, selects a split according to your schedule, and plans weight progression 8 weeks ahead.",
-    "startButton": "Get Started Free",
+    "badge": "Online Coaching • Macros • Load Progression",
+    "titleMain": "Your personal system for",
+    "titleHighlight": "training & nutrition",
+    "subtitle": "Calculate your daily calories and macros in 30 seconds, match a workout split to your schedule, and track weight progression 8 weeks ahead with coach support.",
+    "startButton": "Calculate Macros & Plan",
+    "secondaryButton": "Browse Programs",
+    "metric1Value": "8 weeks",
+    "metric1Label": "progression cycle",
+    "metric2Value": "7 splits",
+    "metric2Label": "for any schedule",
+    "metric3Value": "Macros",
+    "metric3Label": "tailored daily targets",
+    "previewTag": "Sample Client Dashboard",
+    "previewGoal": "Goal: Lean Recomposition",
+    "previewKcal": "2,380 kcal / day",
+    "previewProtein": "Protein: 165 g",
+    "previewCarbs": "Carbs: 265 g",
+    "previewFats": "Fats: 72 g",
+    "previewProgTitle": "Auto-Progression (Bench Press)",
+    "previewWeek1": "Wk 1: 60 kg",
+    "previewWeek4": "Wk 4: 65 kg",
+    "previewWeek8": "Wk 8: 72.5 kg",
+    "previewCoachNote": "Your coach can customize exercises and weights directly for your account",
+    "stepsTitle": "How It Works",
+    "step1Title": "Body Stats & Macro Targets",
+    "step1Text": "Enter height, weight, activity, and goal to get instant calorie, protein, carb, and fat targets.",
+    "step2Title": "Smart Split Selection",
+    "step2Text": "Match Full-Body, Upper/Lower, or Push/Pull routines to how many days per week you train.",
+    "step3Title": "Weekly Progression & Coach Plan",
+    "step3Text": "Follow structured 8-week weight increments or train with a custom routine assigned by your coach.",
     "card1Title": "Auto-split selection",
-    "card1Text": "Full-Body, Upper-Lower, or Push-Pull depending on your workout days.",
+    "card1Text": "Full-Body, Upper-Lower, or Push-Pull adapted to your weekly training frequency.",
     "card2Title": "Load progression",
-    "card2Text": "The program automatically calculates weight increments for strength and tracks cardio time.",
-    "card3Title": "Progress saving",
-    "card3Text": "Your results are always at hand, your plan won't reset on reload."
+    "card2Text": "Automatically calculates progressive weight increments for strength lifts and cardio sessions.",
+    "card3Title": "Synced Client Portal",
+    "card3Text": "Your body stats, nutrition targets, and coach-assigned workouts stay saved in your profile."
   },
   "calculator": {
     "title": "Your Parameters",
@@ -126,10 +155,19 @@
     "toRegister": "Sign Up",
     "defaultError": "Invalid email or password"
   },
- "errors": {
+  "errors": {
     "USER_ALREADY_EXISTS": "User with this email already exists",
     "INVALID_CREDENTIALS": "Invalid email or password",
-    "EMAIL_PASSWORD_REQUIRED": "Please fill in email and password"
+    "EMAIL_PASSWORD_REQUIRED": "Please fill in email and password",
+    "INVALID_EMAIL": "Please enter a valid email address",
+    "WEAK_PASSWORD": "Password must be at least 8 characters long",
+    "PASSWORD_TOO_LONG": "Password must not exceed 72 characters",
+    "TOO_MANY_AUTH_ATTEMPTS": "Too many login attempts. Please wait 15 minutes",
+    "TOO_MANY_REQUESTS": "Too many requests. Please try again later",
+    "AUTHORIZATION_REQUIRED": "Authorization required",
+    "INVALID_OR_EXPIRED_TOKEN": "Session expired, please log in again",
+    "ACCESS_DENIED_ADMIN_REQUIRED": "Admin privileges required",
+    "INVALID_VIDEO_URL": "Video link must start with http:// or https://"
   },
   "admin": {
     "title": "Admin Panel",

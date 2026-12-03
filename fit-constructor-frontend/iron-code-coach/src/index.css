@@ -1,23 +1,34 @@
 :root {
-  --text: #555;
-  --text-h: #111;
-  --bg: #fff;
-  --bg-muted: #fafafa;
-  --border: #e0e0e0;
-  --accent: #111;
-  --accent-hover: #333;
-  --shadow: rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-  --text-white: #fff;
-  --bg-black: #111;
-  --red-active: #ff4a4a;
-  --placeholder:#9ca3af;
+  --text: #4b5563;
+  --text-h: #0f172a;
+  --bg: #ffffff;
+  --bg-muted: #f8fafc;
+  --surface-elevated: #ffffff;
+  --border: #e2e8f0;
+  --accent: #0f172a;
+  --accent-hover: #1e293b;
+  --brand: #ef4444;
+  --brand-hover: #dc2626;
+  --brand-soft: rgba(239, 68, 68, 0.1);
+  --red-active: #ef4444;
+  --text-white: #ffffff;
+  --bg-black: #0f172a;
+  --placeholder: #94a3b8;
+  --code-bg: #f1f5f9;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08),
+    0 4px 10px -4px rgba(15, 23, 42, 0.04);
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  font: 16px/1.5 var(--sans);
   color-scheme: light dark;
   color: var(--text);
   background: var(--bg);
@@ -25,88 +36,86 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
 }
 
-/* Темная тема (автоматически по системным настройкам или принудительно) */
 @media (prefers-color-scheme: dark) {
   :root {
     --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --text-muted: #16171d;
-    --bg: #16171d;
-    --bg-muted: #1f2028;
-    --border: #2e303a;
-    --accent: #fff;
-    --accent-hover: #ccc;
-    --shadow: rgba(0, 0, 0, 0.4) 0 10px 15px -3px,
-      rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+    --text-h: #f8fafc;
+    --text-muted: #0b0d13;
+    --bg: #0b0d13;
+    --bg-muted: #131722;
+    --surface-elevated: #181d2a;
+    --border: #242b3d;
+    --accent: #f8fafc;
+    --accent-hover: #e2e8f0;
+    --brand: #f87171;
+    --brand-hover: #ef4444;
+    --brand-soft: rgba(248, 113, 113, 0.14);
+    --red-active: #f87171;
+    --code-bg: #1e2433;
 
-  /* Инверсия иконки для темной темы */
-  #social .button-icon {
-    filter: invert(1) brightness(2);
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 14px 30px -6px rgba(0, 0, 0, 0.5),
+      0 6px 14px -4px rgba(0, 0, 0, 0.35);
   }
 }
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+#root {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
 }
 
 h1,
-h2 {
+h2,
+h3 {
   font-family: var(--heading);
-  font-weight: 500;
   color: var(--text-h);
+  margin-top: 0;
 }
 
 h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  margin-bottom: 1rem;
 }
+
 h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin-bottom: 0.75rem;
 }
+
 p {
   margin: 0;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
 code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  line-height: 1.35;
+  padding: 0.2rem 0.45rem;
+  border-radius: 6px;
+  color: var(--text-h);
   background: var(--code-bg);
 }

@@ -5,7 +5,7 @@ import { getExercisesForDay, getProgressionBlocks } from '../../Features/plans/u
 import type { SplitType, TrainingsperWeek, ExperienceLevel } from '../../shared/types';
 import type { Exercise } from '../../Features/Exercises/types';
 import styles from './PlansPage.module.scss';
-import { API_URL } from '../../api';
+import { API_URL, apiFetch } from '../../api';
 interface PlansPageProps {
   userEmail: string;
   userSplit: SplitType;
@@ -57,9 +57,9 @@ export const PlansPage = ({ userEmail, userSplit, trainingsPerWeek, userLevel }:
     const fetchCustomPlan = async () => {
       if (!userEmail) return;
       try {
-        const response = await fetch(`${API_URL}/api/user-full-workouts?email=${userEmail}`, {
+        const response = await apiFetch('/api/user-full-workouts', {
           headers: {
-            'Accept-Language': i18n.language, // Pass language to backend for translated exercise titles
+            'Accept-Language': i18n.language,
           },
         });
         if (response.ok) {

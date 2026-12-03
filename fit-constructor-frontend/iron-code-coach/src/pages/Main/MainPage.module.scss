@@ -1,107 +1,394 @@
-.heroContainer {
+.page {
   display: flex;
   flex-direction: column;
+  gap: 4rem;
+  padding: 2.5rem 1.25rem 4rem;
+
+  @media (max-width: 768px) {
+    gap: 2.75rem;
+    padding: 1.5rem 1rem 3rem;
+  }
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  min-height: 75vh;
-  padding: 4rem 2rem;
-  background-color: var(--bg); // Чистый белый/темный фон из настроек
-  color: var(--text);
-  font-family: var(--sans);
+  gap: 2.5rem;
+
+  @media (max-width: 960px) {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+.heroContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  margin-bottom: 1.15rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--brand);
+  background: var(--brand-soft);
+  border: 1px solid color-mix(in srgb, var(--brand) 28%, transparent);
+}
+
+.badgeDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--brand);
 }
 
 .title {
-  font-family: var(--heading);
-  font-size: 3.5rem;
-  font-weight: 500; // Твоя базовая жирность заголовков
-  line-height: 1.2;
-  max-width: 800px;
-  margin-bottom: 1.5rem;
-  letter-spacing: -1.68px; // Из твоего h1
+  font-size: clamp(2.1rem, 4.4vw, 3.45rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
   color: var(--text-h);
+  margin-bottom: 1.1rem;
 
   span {
-    color: var(--red-active); // Твой акцентный красный
+    color: var(--brand);
   }
 }
 
 .subtitle {
-  font-size: 1.15rem;
+  font-size: 1.05rem;
+  line-height: 1.6;
   color: var(--text);
-  max-width: 600px;
-  margin-bottom: 3rem;
-  line-height: 145%; // Из твоего body
+  max-width: 580px;
+  margin-bottom: 1.85rem;
 }
 
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
 
-.ctaBtn {
-  padding: 14px 36px;
-  font-size: 1rem;
-  font-weight: 600;
-  
-  /* Use theme variables for background and text to ensure proper contrast */
-  background-color: var(--accent); 
-  color: var(--bg); /* Adapts automatically: dark text on light accent, light text on dark accent */
-  
+  @media (max-width: 520px) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 1.75rem;
+  font-size: 0.98rem;
+  font-weight: 700;
+  background-color: var(--brand);
+  color: #ffffff;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   cursor: pointer;
-  box-shadow: var(--shadow);
-  transition: all 0.2s ease-in-out;
+  box-shadow: 0 10px 22px -6px color-mix(in srgb, var(--brand) 45%, transparent);
+  transition: background-color 0.18s ease, transform 0.18s ease;
 
-  /* Hover state with subtle lift and smooth color transition */
   &:hover {
-    background-color: var(--accent-hover);
+    background-color: var(--brand-hover);
     transform: translateY(-2px);
-    box-shadow: var(--shadow);
   }
 
-  /* Active press state */
   &:active {
     transform: translateY(0);
   }
 }
 
-// Сетка карточек
-.features {
+.secondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--text-h);
+  background-color: var(--bg-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+
+  &:hover {
+    border-color: var(--accent);
+    background-color: var(--surface-elevated);
+  }
+}
+
+.metricsRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  width: 100%;
+  margin-top: 2.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+
+  @media (max-width: 480px) {
+    gap: 0.75rem;
+  }
+}
+
+.metricItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.metricValue {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-h);
+}
+
+.metricLabel {
+  font-size: 0.8rem;
+  color: var(--text);
+}
+
+/* Right Dashboard Preview Card */
+.previewCard {
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.previewHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.previewTag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+
+.previewGoal {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-h);
+}
+
+.kcalValue {
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-h);
+}
+
+.macroList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.macroRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.macroLabel {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.macroTrack {
+  height: 7px;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.macroFill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.fillProtein {
+  width: 78%;
+  background: var(--brand);
+}
+
+.fillCarbs {
+  width: 66%;
+  background: var(--accent);
+}
+
+.fillFats {
+  width: 48%;
+  background: #f59e0b;
+}
+
+.progressionBox {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+}
+
+.progressionTitle {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-h);
+  margin-bottom: 0.65rem;
+}
+
+.progressionPills {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
-  max-width: 1100px;
-  width: 100%;
-  margin-top: 4rem;
+  gap: 0.5rem;
+}
 
-  @media (max-width: 1024px) {
+.progressionPill {
+  padding: 0.45rem 0.5rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--text-h);
+}
+
+.progressionHighlight {
+  border-color: var(--brand);
+  color: var(--brand);
+  background: var(--brand-soft);
+}
+
+.coachNote {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--text);
+  padding-top: 0.25rem;
+}
+
+/* Steps Section */
+.sectionBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.sectionTitle {
+  font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+  font-weight: 800;
+  text-align: left;
+  color: var(--text-h);
+  margin: 0;
+}
+
+.stepsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+
+  @media (max-width: 900px) {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+  }
+}
+
+.stepCard {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.stepNumber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--brand);
+  background: var(--brand-soft);
+}
+
+.cardHeading {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--text-h);
+  margin: 0;
+}
+
+.cardBody {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+/* Feature Highlights */
+.featuresGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
   }
 }
 
 .featureCard {
-  background: var(--bg-muted); // Приглушенный фон для блоков
-  border: 1px solid var(--border); // Твоя рамка
-  padding: 2rem;
-  border-radius: 8px;
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.6rem;
   text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
   transition: transform 0.2s ease, border-color 0.2s ease;
 
   &:hover {
     border-color: var(--accent);
-    transform: translateY(-4px);
-  }
-
-  h3 {
-    font-family: var(--heading);
-    font-size: 20px;
-    font-weight: 500;
-    margin-bottom: 0.5rem;
-    color: var(--text-h);
-  }
-
-  p {
-    font-size: 15px;
-    color: var(--text);
-    line-height: 145%;
+    transform: translateY(-3px);
   }
 }

@@ -5,7 +5,7 @@ import { getExercisesForDay } from '../../../../Features/plans/utils';
 import type { ExperienceLevel } from '../../../../shared/types';
 import type { Exercise } from '../../../../Features/Exercises/types';
 import styles from './AssignPlanEditor.module.scss';
-import { API_URL } from '../../../../api';
+import { apiFetch } from '../../../../api';
 
 interface AssignPlanEditorProps {
   adminEmail: string;
@@ -26,7 +26,7 @@ interface EditableDay {
   exercises: EditableExercise[];
 }
 
-export const AssignPlanEditor = ({ adminEmail, allExercises }: AssignPlanEditorProps) => {
+export const AssignPlanEditor = ({ allExercises }: AssignPlanEditorProps) => {
   const { t, i18n } = useTranslation();
   const [targetEmail, setTargetEmail] = useState('');
   const [selectedPlanIndex, setSelectedPlanIndex] = useState<number>(0);
@@ -49,8 +49,8 @@ export const AssignPlanEditor = ({ adminEmail, allExercises }: AssignPlanEditorP
 
     // Проверяем существование почты через уже готовый роут в server.js
     try {
-      const response = await fetch(
-        `${API_URL}/api/admin/user-workouts?email=${encodeURIComponent(targetEmail.trim())}`
+      const response = await apiFetch(
+        `/api/admin/user-workouts?email=${encodeURIComponent(targetEmail.trim())}`
       );
       const data = await response.json();
 
@@ -138,15 +138,13 @@ export const AssignPlanEditor = ({ adminEmail, allExercises }: AssignPlanEditorP
     }));
 
     try {
-      const response = await fetch(`${API_URL}/api/admin/set-user-plan`, {
+      const response = await apiFetch('/api/admin/set-user-plan', {
         method: 'POST',
-        headers: { 
-          'Content-Type': 'application/json',
+        headers: {
           'Accept-Language': i18n.language
         },
         body: JSON.stringify({
-          adminEmail,
-          targetEmail,
+          targetEmail: targetEmail.trim(),
           days: cleanedDays
         })
       });

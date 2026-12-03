@@ -1,22 +1,32 @@
 const { Pool } = require('pg');
 require('dotenv').config();
 
-// Парсим параметры из DATABASE_URL или берем по отдельности
+const rejectUnauthorized = process.env.DB_SSL_REJECT_UNAUTHORIZED === 'true';
+
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
-  ssl: {
-    rejectUnauthorized: false
-  },
-  family: 4 // Принудительно заставляем использовать IPv4
+  ssl:
+    process.env.DB_SSL === 'false'
+      ? false
+      : {
+          rejectUnauthorized,
+          ...(process.env.DB_SSL_CA ? { ca: process.env.DB_SSL_CA } : {}),
+        },
+  family: 4, // Принудительный IPv4 для совместимости с облачным пулером
+  max: 15,
+  idleTimeoutMillis: 30000,
+  connectionTimeoutMillis: 10000,
+  statement_timeout: 10000,
 });
 
-// Дополнительная проверка, чтобы убедиться, что пул живой
 pool.on('connect', () => {
-  console.log('Успешное подключение к PostgreSQL через IPv4');
+  if (process.env.NODE_ENV !== 'test') {
+    console.log('Успешное подключение к PostgreSQL');
+  }
 });
 
 pool.on('error', (err) => {
-  console.error('Ошибка в пуле PostgreSQL:', err);
+  console.error('Ошибка в пуле PostgreSQL:', err.message);
 });
 
 module.exports = pool;
